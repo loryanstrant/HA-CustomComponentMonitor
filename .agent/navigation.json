@@ -5,12 +5,12 @@
     "description": "A Home Assistant custom integration that monitors your HACS installation for unused custom components, themes, and frontend resources — and now also helps you manage HACS updates that need follow-up action.",
     "default_branch": "main",
     "languages": {
-      "Python": 36,
+      "Python": 37,
       "JavaScript": 7
     },
     "topics": [],
     "licence": "MIT License",
-    "file_count": 114
+    "file_count": 116
   },
   "start_here": {
     "readme": "README.md",
@@ -620,6 +620,28 @@
           "level": 2,
           "text": "What's new in v1.23.1",
           "anchor": "whats-new-in-v1231"
+        },
+        {
+          "level": 3,
+          "text": "Fixed",
+          "anchor": "fixed"
+        },
+        {
+          "level": 3,
+          "text": "Upgrade notes",
+          "anchor": "upgrade-notes"
+        }
+      ]
+    },
+    {
+      "path": "docs/release-notes/1.23.2.md",
+      "title": "1.23.2",
+      "lines": 8,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What's new in v1.23.2",
+          "anchor": "whats-new-in-v1232"
         },
         {
           "level": 3,
@@ -2979,6 +3001,7 @@
     "tests/test_card_staging.py",
     "tests/test_categorise_one.py",
     "tests/test_countries.py",
+    "tests/test_frontend_card_aliases.py",
     "tests/test_generate_summaries.py",
     "tests/test_ha_compatibility.py",
     "tests/test_hacs_sync.py",
@@ -3013,8 +3036,8 @@
     "tracked_files_only": true
   },
   "generated": {
-    "source_commit": "f29e9f4df9449a0445c14b42d8afe7e6d948be6e",
-    "content_hash": "c60dc664269605c3",
+    "source_commit": "fb83315836e17053755937374a594cec96c9c99e",
+    "content_hash": "cc031a4422ad225f",
     "generator": "navgen"
   }
 }
