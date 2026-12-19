@@ -1081,3 +1081,37 @@ release, because every test fixture was built from the same shape. The test inst
 a *differently* broken store, not a smaller copy of the same one — found the rest in
 one scan. Install on something whose numbers do not match the report before calling a
 size-related fix done.
+
+## 2026-12-19 — Follow Home Assistant 2026.12's release-notes and logo changes, and require it (1.23.3)
+
+Home Assistant 2026.12 changed two things the HACS Update Tracker card relied on,
+and both broke in production on 2026.12.2 (GitHub issue #78 for the first):
+
+- `update/release_notes` (core PR #178125) now returns
+  `{release_notes, messages: [{severity, message}]}` instead of a string. The card
+  stored the object and printed `[object Object]`.
+- HACS/Marketplace `update.*` entities now carry `entity_picture` as
+  `/api/brands/integration/<domain>/icon.png`. The `brands` integration serves that
+  only to an authenticated request or one carrying `?token=` from the
+  `brands/access_token` WebSocket command. An `<img>` cannot send the auth header,
+  so every such logo was a 403 and a broken image. Rows whose picture was some
+  other URL still loaded, which is why "some do".
+
+| Decision | Chosen | Rejected |
+|---|---|---|
+| Older response shape | **New shape only; `hacs.json` minimum raised to 2026.12.0** | Accepting both a string and the object |
+| Logo auth | **Fetch `brands/access_token` like HA's frontend (`src/util/brands-url.ts`), append `?token=` to `/api/brands/` addresses only, refetch after 20 minutes** | Fetching the image with the auth header and using a blob URL |
+| No token yet / logo fails | **Grey `mdi:package-variant` icon, the same one a row with no picture already shows** | An empty box; hiding the row's picture slot |
+| `messages` | **Shown above the notes, each with a word (Note / Warning / Error) as well as the coloured edge** | Ignoring them |
+
+**Why 20 minutes.** The server rotates the token every 30 minutes and keeps
+accepting the previous one until the next rotation, so a fetched token is good for
+at least 30 minutes. The card checks every 5 minutes and refetches once its token
+is 20 minutes old, so the token in use is never older than 25 minutes.
+
+**Why new-shape only.** The owner chose it. Older Home Assistant users keep 1.23.2,
+which works for them; carrying both shapes would leave a branch nothing tests.
+
+**Lesson:** the card talked to two Home Assistant APIs nobody had pinned, and both
+changed in the same release. The Python side was unaffected because it calls
+`async_release_notes()` on the entity directly, not the WebSocket command.

@@ -178,6 +178,8 @@ When you filter the list (by component type or AI category), the bulk button bec
 
 ## Installation
 
+**Requires Home Assistant 2026.12 or newer** (from v1.23.3). The HACS Update Tracker card reads release notes and logos the way Home Assistant 2026.12 serves them. On an older Home Assistant, stay on v1.23.2.
+
 ### HACS (Recommended)
 
 1. Open HACS in your Home Assistant instance
