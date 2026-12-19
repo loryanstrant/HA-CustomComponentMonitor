@@ -57,8 +57,8 @@ tracker card already ships, relabelled to the two kinds this entity carries.
 ### Reviewing
 
 1. The card shows `New in HACS — 83 to review · 37 hidden`, one collapsible group per
-   category, **in alphabetical order with `Other` last**. Items within a group are newest
-   first by default.
+   category, **in alphabetical order with `Other` last**. Items within a group are listed
+   A–Z by name by default (newest first until 1.24.0 — see the 1.24.0 addendum).
 2. An `All` / `Integrations` / `Cards` chip row sits under the header. It filters the rows
    and the per-group counts; a group that empties under the filter disappears rather than
    showing a zero.
@@ -350,9 +350,32 @@ Verification: real scanner and HA service tests cover dismiss/country-hide, HACS
 writer persistence, Restore and registry reload for both kinds; selection tests
 exclude installed/old/unsupported rows. Browser checks exercise the real changed
 card at desktop and 380 px, type counts, scoped bulk dismiss, Restore, no-match
-and editor options. Existing newest/stars/downloads sorting and kind filters are
+and editor options. Existing newest/stars/downloads sorting (plus name, the default from 1.24.0) and kind filters are
 retained; adding free-text search or runtime sort controls is outside this minimal
 approved layout. No separate mobile app exists; Lovelace supplies phone parity.
 
 The approved static preview is kept beside this spec as
 `themes-templates-preview/`, with its desktop and phone images.
+
+
+## Addendum — 1.24.0: items A–Z inside each group
+
+Reported 2026-12-20 with two screenshots: inside a group, items that all read "1 day old"
+were not in A–Z order. The default sort, `newest`, compared the exact `first_seen`
+timestamp. Every item found by one scan shares that scan's timestamp, so the list split
+into one A–Z run per scan batch.
+
+The owner chose **always A–Z, ignoring age**. `name` is now the card's default `sort`
+and the first choice in the editor's **Sort items by** list, labelled *Name (A–Z)*.
+Names compare case-insensitively with numbers by value ("Card 2" before "Card 10"), and
+two rows with the same shown name fall back to `owner/repo` so they never swap between
+renders. `newest`, `stars` and `downloads` are unchanged, and their ties are also broken
+A–Z. Group order, the kind filter and the sensor's 300/100 publish cap are untouched.
+
+Cards saved through the editor never stored the old default, so they follow the new one
+automatically. A hand-written `sort: newest` keeps newest first.
+
+| # | Criterion | How it is verified |
+|---|---|---|
+| A24 | With no `sort` set, items inside a group are A–Z by shown name, numbers by value, case ignored | `tests/test_new_items_card_sort.cjs` |
+| A25 | The editor offers *Name (A–Z)* first, and *Newest first*, *Most stars* and *Most downloads* still work | Same file, plus TEST1 screenshots at desktop and 380 px |
