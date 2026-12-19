@@ -1115,3 +1115,33 @@ which works for them; carrying both shapes would leave a branch nothing tests.
 **Lesson:** the card talked to two Home Assistant APIs nobody had pinned, and both
 changed in the same release. The Python side was unaffected because it calls
 `async_release_notes()` on the entity directly, not the WebSocket command.
+
+## 2026-12-20 — Items inside a New in HACS group are A–Z, not newest first (1.24.0)
+
+Reported with two screenshots: in one group, "Solis Webcontrol" and "TQ-Automation
+Energy Manager" sat above "Gaskosten Manager" and "Solar Shade Flow Card", all four
+labelled "1 day old". The owner suspected batches, and that was the cause. The default
+`sort: newest` compared the exact `first_seen` timestamp, and every scan stamps all the
+items it finds with the same time. Rows the card shows with one age therefore came out
+as several A–Z runs, one per scan, which reads as no order at all.
+
+| Decision | Chosen | Rejected |
+|---|---|---|
+| Order inside a group | **A–Z by shown name, ignoring age** | Newest *day* first, then A–Z; keep newest as the default and add A–Z as an opt-in choice |
+| How names compare | **Case-insensitive, numbers by value** ("Card 2" before "Card 10"), `owner/repo` breaks ties | Plain lower-case string compare, as the old tie-break did |
+| The other choices | **Kept**: Newest first, Most stars, Most downloads | Removing Newest first |
+| Existing cards | **Follow the new default** — the editor never stored the old one | A migration that pins existing cards to newest |
+
+**Why A–Z rather than "newest day, then A–Z".** The card exists to triage a drop of new
+repositories, and the age on each row is "1 day old" for most of a drop. Grouping by day
+would still split a group into runs the reader has to notice, and the owner asked for a
+list they can scan by name.
+
+**Why existing cards change without a migration.** The 2026-08-23 entry made the editor
+store nothing equal to a default, so no saved card carries `sort: newest` unless someone
+wrote it by hand. Those hand-written cards keep newest first; every other card switches.
+The release notes say how to switch back.
+
+**Lesson:** a sort key finer than what the row displays produces an order the reader
+cannot see the reason for. If two rows look the same on the screen, the sort should
+treat them the same and fall through to something the reader can see.

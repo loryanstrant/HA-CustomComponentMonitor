@@ -548,7 +548,7 @@ Every option below is available in the visual editor — no YAML required.
 | `entity` | string | `sensor.hacs_new_items` | The sensor entity to read |
 | `title` | string | `New in HACS` | Card title. Leave it blank in the editor to follow the default |
 | `kind_filter` | string | `all` | Which kinds of item to show initially: `all`, `integration`, `card`, `theme`, or `template` |
-| `sort` | string | `newest` | Default sort order within each group: `newest`, `stars`, or `downloads` |
+| `sort` | string | `name` | Order of items within each group: `name` (A–Z, numbers by value), `newest`, `stars`, or `downloads`. Before v1.24.0 the default was `newest` |
 | `show_hidden` | boolean | `false` | Start with the hidden (country-filtered) items expanded |
 | `max_items_per_group` | number | `0` | Maximum items per category group (0 = all) |
 
@@ -561,6 +561,9 @@ Every option below is available in the visual editor — no YAML required.
 - **Every group starts folded**, with **Expand all** / **Collapse all** beside the filter
   chips (v1.17.0+)
 - Filter chips for All / Integrations / Cards / Themes / Templates (v1.17.4+)
+- Items inside each group are listed **A–Z by name** (v1.24.0+); "Card 2" comes before
+  "Card 10". Pick **Newest first**, **Most stars** or **Most downloads** in the card's
+  **Sort items by** setting instead if you prefer
 - Themes appear under **Dashboard & theming**; templates use the existing groups based on their subject
 - **Dismiss all (n)** button per group — it asks for confirmation first — or tick individual
   items and **Dismiss N selected**
