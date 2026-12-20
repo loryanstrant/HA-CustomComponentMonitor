@@ -6,11 +6,11 @@
     "default_branch": "main",
     "languages": {
       "Python": 37,
-      "JavaScript": 7
+      "JavaScript": 9
     },
     "topics": [],
     "licence": "MIT License",
-    "file_count": 116
+    "file_count": 120
   },
   "start_here": {
     "readme": "README.md",
@@ -72,7 +72,7 @@
     {
       "path": "DECISIONS.md",
       "title": "Decisions",
-      "lines": 1083,
+      "lines": 1147,
       "headings": [
         {
           "level": 2,
@@ -208,13 +208,23 @@
           "level": 2,
           "text": "2026-11-22 — A cap may not evict what is still on the shelf (1.23.1)",
           "anchor": "2026-11-22--a-cap-may-not-evict-what-is-still-on-the-shelf-1231"
+        },
+        {
+          "level": 2,
+          "text": "2026-12-19 — Follow Home Assistant 2026.12's release-notes and logo changes, and require it (1.23.3)",
+          "anchor": "2026-12-19--follow-home-assistant-202612s-release-notes-and-logo-changes-and-require-it-1233"
+        },
+        {
+          "level": 2,
+          "text": "2026-12-20 — Items inside a New in HACS group are A–Z, not newest first (1.24.0)",
+          "anchor": "2026-12-20--items-inside-a-new-in-hacs-group-are-az-not-newest-first-1240"
         }
       ]
     },
     {
       "path": "README.md",
       "title": "Home Assistant Custom Component Monitor",
-      "lines": 866,
+      "lines": 871,
       "headings": [
         {
           "level": 2,
@@ -656,6 +666,50 @@
       ]
     },
     {
+      "path": "docs/release-notes/1.23.3.md",
+      "title": "1.23.3",
+      "lines": 11,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What's new in v1.23.3",
+          "anchor": "whats-new-in-v1233"
+        },
+        {
+          "level": 3,
+          "text": "Fixed",
+          "anchor": "fixed"
+        },
+        {
+          "level": 3,
+          "text": "Upgrade notes",
+          "anchor": "upgrade-notes"
+        }
+      ]
+    },
+    {
+      "path": "docs/release-notes/1.24.0.md",
+      "title": "1.24.0",
+      "lines": 11,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What's new in v1.24.0",
+          "anchor": "whats-new-in-v1240"
+        },
+        {
+          "level": 3,
+          "text": "Changed",
+          "anchor": "changed"
+        },
+        {
+          "level": 3,
+          "text": "Upgrade notes",
+          "anchor": "upgrade-notes"
+        }
+      ]
+    },
+    {
       "path": "docs/specs/card-editor-ha-form.md",
       "title": "Spec — Card editors on ha-form",
       "lines": 148,
@@ -700,7 +754,7 @@
     {
       "path": "docs/specs/new-in-hacs.md",
       "title": "Spec — New in HACS: review, auto-filter and bulk-dismiss",
-      "lines": 358,
+      "lines": 381,
       "headings": [
         {
           "level": 2,
@@ -811,6 +865,11 @@
           "level": 2,
           "text": "Addendum — 1.17.4: themes and templates",
           "anchor": "addendum--1174-themes-and-templates"
+        },
+        {
+          "level": 2,
+          "text": "Addendum — 1.24.0: items A–Z inside each group",
+          "anchor": "addendum--1240-items-az-inside-each-group"
         }
       ]
     },
@@ -2689,6 +2748,12 @@
           },
           {
             "kind": "function",
+            "name": "hniCompareNames",
+            "parent": "",
+            "signature": "function hniCompareNames(a, b)"
+          },
+          {
+            "kind": "function",
             "name": "hniSortItems",
             "parent": "",
             "signature": "function hniSortItems(items, mode)"
@@ -2831,6 +2896,42 @@
           },
           {
             "kind": "function",
+            "name": "uatBrandsTokenFresh",
+            "parent": "",
+            "signature": "function uatBrandsTokenFresh(now)"
+          },
+          {
+            "kind": "function",
+            "name": "uatFetchBrandsToken",
+            "parent": "",
+            "signature": "function uatFetchBrandsToken(hass)"
+          },
+          {
+            "kind": "function",
+            "name": "uatBrandsSrc",
+            "parent": "",
+            "signature": "function uatBrandsSrc(url)"
+          },
+          {
+            "kind": "function",
+            "name": "uatParseReleaseNotes",
+            "parent": "",
+            "signature": "function uatParseReleaseNotes(result)"
+          },
+          {
+            "kind": "function",
+            "name": "uatAlertClass",
+            "parent": "",
+            "signature": "function uatAlertClass(type)"
+          },
+          {
+            "kind": "function",
+            "name": "uatMessagesHtml",
+            "parent": "",
+            "signature": "function uatMessagesHtml(messages)"
+          },
+          {
+            "kind": "function",
             "name": "_uatEditorSchema",
             "parent": "",
             "signature": "function _uatEditorSchema(aiEnabled)"
@@ -2882,12 +2983,6 @@
             "name": "catChip",
             "parent": "",
             "signature": "const catChip = (key, lbl, n)"
-          },
-          {
-            "kind": "const",
-            "name": "alertClass",
-            "parent": "",
-            "signature": "const alertClass = (t) =>"
           }
         ]
       },
@@ -3008,6 +3103,7 @@
     "tests/test_install_dates.py",
     "tests/test_new_item_taxonomy.py",
     "tests/test_new_items_ai_pacing.py",
+    "tests/test_new_items_card_sort.cjs",
     "tests/test_new_items_display_name.py",
     "tests/test_new_items_registry.py",
     "tests/test_new_items_scanner.py",
@@ -3022,6 +3118,7 @@
     "tests/test_store.py",
     "tests/test_tracker_card.cjs",
     "tests/test_tracker_card_compat.cjs",
+    "tests/test_tracker_card_notes_brands.cjs",
     "tests/test_verify_update_requirements.py"
   ],
   "operations": [
@@ -3036,8 +3133,8 @@
     "tracked_files_only": true
   },
   "generated": {
-    "source_commit": "fb83315836e17053755937374a594cec96c9c99e",
-    "content_hash": "cc031a4422ad225f",
+    "source_commit": "9831c3b10e54899e3684454bdedda93d6082042d",
+    "content_hash": "93a5639472164918",
     "generator": "navgen"
   }
 }
