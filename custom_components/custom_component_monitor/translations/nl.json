@@ -115,7 +115,7 @@
     },
     "dismiss_new_items": {
       "name": "Nieuwe HACS-items verwijderen van de kaart",
-      "description": "Verwijder een of meer items van de kaart “Nieuw in HACS”. Geef precies één van deze opties op: repositories, categorie of alles. De actie geldt voor items die sensor.hacs_new_items op dat moment als nieuw toont.",
+      "description": "Verwijder een of meer items van de kaart “Nieuw in HACS”. Geef precies één van deze opties op: repositories, category of all. De actie geldt voor items die sensor.hacs_new_items op dat moment als nieuw toont.",
       "fields": {
         "repositories": {
           "name": "Repositories",
@@ -133,7 +133,7 @@
     },
     "restore_new_items": {
       "name": "Nieuwe HACS-items terugzetten",
-      "description": "Zet eerder verwijderde of automatisch verborgen items terug op de kaart “Nieuw in HACS”. Geef precies één van deze opties op: repositories, categorie of alles. Items die automatisch waren verborgen en worden teruggezet, krijgen de markering “Nooit meer verbergen”, zodat de landinstelling ze niet meteen opnieuw verbergt.",
+      "description": "Zet eerder verwijderde of automatisch verborgen items terug op de kaart “Nieuw in HACS”. Geef precies één van deze opties op: repositories, category of all. Items die automatisch waren verborgen en worden teruggezet, krijgen de markering “Nooit meer verbergen”, zodat de landinstelling ze niet meteen opnieuw verbergt.",
       "fields": {
         "repositories": {
           "name": "Repositories",
