@@ -135,6 +135,7 @@ async def test_items_that_need_no_verdict_are_not_checked(scan, calls):
     assert "a/swedish-post" not in {name for name, _thread in calls}
 
     calls.clear()
+    scan.scanner._country_verdicts = {}
     result = await scan(auto_hide_foreign=False)
     assert calls == []
     assert result["hidden"] == []
@@ -164,7 +165,13 @@ def _scan_every_pattern(text, field_name, terms):
 
 def _corpus() -> list[dict]:
     extras = countries._terms_for("AU", ("Bunnings", "wa"))
-    words = sorted({term.literal for term in extras})
+    # From the tables as well as the terms, so a term whose shortcut text did
+    # not belong to its pattern would show up as a different verdict.
+    words = {term.literal for term in extras} | set(countries._BRANDS)
+    for info in countries._COUNTRIES:
+        words |= {info.alpha2, info.alpha3, info.name}
+        words |= {*info.alt_names, *info.demonyms, *info.extra_codes}
+    words = sorted(words)
     shapes = (
         "{}", "x{}", "{}x", "for {} users", "{}-064", "{}-based", "{}_card",
         "English and {}", "{}. Docs in English.", "Ä{}", "{}ü",
