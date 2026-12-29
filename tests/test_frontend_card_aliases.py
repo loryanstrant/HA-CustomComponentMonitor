@@ -122,7 +122,61 @@ async def test_the_alias_is_not_used_as_a_prefix(
         # Already derived: not repeated.
         (["plotly-graph-card", "plotly-graph"], []),
         (["mushroom"], []),
+        # Strategies are used without their registration prefix, hyphen or not.
+        (["ll-strategy-dashboard-supernotify"], ["supernotify"]),
+        (["ll-strategy-view-my-view"], ["my-view"]),
+        (["ll-strategy-section-rooms", "rooms"], []),
     ],
 )
 def test_exact_card_type_aliases(card_types: list[str], aliases: list[str]):
     assert ComponentScanner._exact_card_type_aliases(card_types) == aliases
+
+
+# TrashCard 2.4.7: the element name reaches define() through a variable (GH#82).
+TRASH = plugin("idaho/hassio-trash-card", "trashcard.js")
+TRASH_JS = 'const fe="trash-card";const ce=e=>t=>customElements.define(e,t);ce(fe);'
+
+# SuperNotify Cards: a dashboard that builds itself (GH#74).
+SUPERNOTIFY = plugin("lollox80/supernotify-cards", "supernotify-control-card.js")
+SUPERNOTIFY_JS = (
+    'customElements.define("ll-strategy-dashboard-supernotify", Strategy);\n'
+    'customElements.define("supernotify-control-card", ControlCard);\n'
+)
+
+
+@pytest.mark.parametrize(
+    ("repo", "js", "used_types", "is_used"),
+    [
+        (TRASH, TRASH_JS, {"trash-card"}, True),
+        (TRASH, TRASH_JS, set(), False),
+        (TRASH, TRASH_JS, {"trash"}, False),
+        (SUPERNOTIFY, SUPERNOTIFY_JS, {"supernotify"}, True),
+        (SUPERNOTIFY, SUPERNOTIFY_JS, {"supernotify-control-card"}, True),
+        (SUPERNOTIFY, SUPERNOTIFY_JS, set(), False),
+        # Somebody else's card that merely starts with the strategy's name.
+        (SUPERNOTIFY, SUPERNOTIFY_JS, {"supernotify-clone"}, False),
+    ],
+)
+async def test_trashcard_and_supernotify(
+    hass: HomeAssistant,
+    registry: InstallDateRegistry,
+    tmp_path: Path,
+    repo: dict,
+    js: str,
+    used_types: set[str],
+    is_used: bool,
+):
+    result = await scan(hass, registry, tmp_path, repo, js, used_types)
+
+    assert (len(result["used"]), len(result["unused"])) == (
+        (1, 0) if is_used else (0, 1)
+    )
+
+
+async def test_supernotify_dashboard_yaml_is_read_as_a_use(hass: HomeAssistant):
+    """The dashboard file holds the strategy, not a list of cards."""
+    used: set[str] = set()
+    ComponentScanner(hass)._extract_card_types(
+        {"data": {"config": {"strategy": {"type": "custom:supernotify"}}}}, used
+    )
+    assert used == {"supernotify"}

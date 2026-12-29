@@ -176,6 +176,12 @@ When you filter the list (by component type or AI category), the bulk button bec
 - 🏷️ **Category Badges, Filter & Sort**: Filter the card by category and sort by category; badges are text labels (readable without relying on colour)
 - 🎨 **Polished UI**: Includes a visual editor for the update card title and matches your Home Assistant theme
 
+### Languages
+
+The settings and actions are available in English, German and Dutch (v1.25.0+), and follow
+the language Home Assistant is set to. Sensor names and the four dashboard cards are in
+English only.
+
 ## Installation
 
 **Requires Home Assistant 2026.12 or newer** (from v1.23.3). The HACS Update Tracker card reads release notes and logos the way Home Assistant 2026.12 serves them. On an older Home Assistant, stay on v1.23.2.

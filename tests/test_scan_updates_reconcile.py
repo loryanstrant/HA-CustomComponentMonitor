@@ -8,6 +8,8 @@ ever saw the snapshot.
 """
 from __future__ import annotations
 
+from unittest.mock import AsyncMock, patch
+
 import pytest
 
 from homeassistant.core import HomeAssistant
@@ -63,6 +65,46 @@ def test_drops_updates_the_entity_says_are_done(scanner, hacs_update_entity):
     )
 
     assert result == []
+
+
+async def test_a_release_candidate_newer_than_stable_is_not_an_update(
+    scanner, hacs_update_entity
+):
+    """GH#71: Watchman v0.8.5-rc1 installed, v0.8.4 the latest stable.
+
+    The snapshot only sees two different versions. Home Assistant knows the
+    installed one is newer, so its entity is off and the card lists nothing;
+    the sensor has to agree and count nothing.
+    """
+    hacs_update_entity(
+        "update.watchman_update",
+        "off",
+        friendly_name="Watchman Update",
+        installed_version="v0.8.5-rc1",
+        latest_version="v0.8.4",
+        release_url="https://github.com/dummylabs/thewatchman/releases/v0.8.4",
+    )
+    repos = {
+        "1": {
+            "installed": True,
+            "full_name": "dummylabs/thewatchman",
+            "category": "integration",
+            "manifest_name": "Watchman",
+            "releases": True,
+            "version_installed": "v0.8.5-rc1",
+            "last_version": "v0.8.4",
+        }
+    }
+    # Without the entity this would be reported as an update.
+    assert scanner._pending_update_versions(repos["1"]) == ("v0.8.5-rc1", "v0.8.4")
+
+    with patch.object(
+        ComponentScanner, "_load_hacs_repositories", AsyncMock(return_value=repos)
+    ):
+        result = await scanner.scan_updates()
+
+    assert result["count"] == 0
+    assert result["updates"] == []
 
 
 def test_adds_updates_the_snapshot_missed(scanner, hacs_update_entity):

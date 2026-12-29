@@ -1145,3 +1145,31 @@ The release notes say how to switch back.
 **Lesson:** a sort key finer than what the row displays produces an order the reader
 cannot see the reason for. If two rows look the same on the screen, the sort should
 treat them the same and fall through to something the reader can see.
+
+## 2026-12-29 — The country check leaves the event loop, and remembers its answers (1.25.0)
+
+GH#81 reported Home Assistant freezing for about 24 seconds an hour. `scan_new_items`
+called `classify()` for every new repository in a loop with no `await`, and each call
+tried about 280 patterns on every piece of text.
+
+| Decision | Chosen | Rejected |
+|---|---|---|
+| Where it runs | **One executor job for all items that need a verdict** | One job per item; yielding between items |
+| How much work | **Skip a pattern when its literal text is absent** | The reporter's first-word index: faster still, but more code for a check that now runs once per changed item |
+| Repeat scans | **Remember verdicts, keyed on the text and the country settings** | Checking everything again each hour |
+| Where verdicts are kept | **Memory only** | On disk, where a release that changes the country table could be answered from an older one |
+
+**Why the thread is not enough alone.** Python's regex engine holds the interpreter lock,
+so a long job in a thread still competes with the event loop for processor time.
+
+**Checked against the real store.** Over all 8,434 repositories in HACS's public list on
+this date, old and new verdicts were identical for home countries AU, DE and NL, and the
+check took about a fifth of the time.
+
+Sensor names stay untranslated although the language files contain them. German and Dutch
+are in Home Assistant's `NATIVE_ENTITY_IDS`, so adding a `translation_key` would give new
+installs translated sensor IDs, and the cards look those IDs up by their English form.
+`tests/test_translations.py` holds that in place.
+
+**Lesson:** a loop that is fast on the developer's store can be a freeze on someone
+else's. Work that grows with the size of the store belongs off the event loop from the start.
