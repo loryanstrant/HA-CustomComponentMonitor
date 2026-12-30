@@ -5,12 +5,12 @@
     "description": "A Home Assistant custom integration that monitors your HACS installation for unused custom components, themes, and frontend resources — and now also helps you manage HACS updates that need follow-up action.",
     "default_branch": "main",
     "languages": {
-      "Python": 37,
+      "Python": 39,
       "JavaScript": 9
     },
     "topics": [],
     "licence": "MIT License",
-    "file_count": 120
+    "file_count": 125
   },
   "start_here": {
     "readme": "README.md",
@@ -72,7 +72,7 @@
     {
       "path": "DECISIONS.md",
       "title": "Decisions",
-      "lines": 1147,
+      "lines": 1175,
       "headings": [
         {
           "level": 2,
@@ -218,13 +218,18 @@
           "level": 2,
           "text": "2026-12-20 — Items inside a New in HACS group are A–Z, not newest first (1.24.0)",
           "anchor": "2026-12-20--items-inside-a-new-in-hacs-group-are-az-not-newest-first-1240"
+        },
+        {
+          "level": 2,
+          "text": "2026-12-29 — The country check leaves the event loop, and remembers its answers (1.25.0)",
+          "anchor": "2026-12-29--the-country-check-leaves-the-event-loop-and-remembers-its-answers-1250"
         }
       ]
     },
     {
       "path": "README.md",
       "title": "Home Assistant Custom Component Monitor",
-      "lines": 871,
+      "lines": 877,
       "headings": [
         {
           "level": 2,
@@ -280,6 +285,11 @@
           "level": 3,
           "text": "HACS Update Action Tracker",
           "anchor": "hacs-update-action-tracker"
+        },
+        {
+          "level": 3,
+          "text": "Languages",
+          "anchor": "languages"
         },
         {
           "level": 2,
@@ -701,6 +711,33 @@
           "level": 3,
           "text": "Changed",
           "anchor": "changed"
+        },
+        {
+          "level": 3,
+          "text": "Upgrade notes",
+          "anchor": "upgrade-notes"
+        }
+      ]
+    },
+    {
+      "path": "docs/release-notes/1.25.0.md",
+      "title": "1.25.0",
+      "lines": 14,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What's new in v1.25.0",
+          "anchor": "whats-new-in-v1250"
+        },
+        {
+          "level": 3,
+          "text": "Added",
+          "anchor": "added"
+        },
+        {
+          "level": 3,
+          "text": "Fixed",
+          "anchor": "fixed"
         },
         {
           "level": 3,
@@ -3096,6 +3133,7 @@
     "tests/test_card_staging.py",
     "tests/test_categorise_one.py",
     "tests/test_countries.py",
+    "tests/test_country_check_speed.py",
     "tests/test_frontend_card_aliases.py",
     "tests/test_generate_summaries.py",
     "tests/test_ha_compatibility.py",
@@ -3119,6 +3157,7 @@
     "tests/test_tracker_card.cjs",
     "tests/test_tracker_card_compat.cjs",
     "tests/test_tracker_card_notes_brands.cjs",
+    "tests/test_translations.py",
     "tests/test_verify_update_requirements.py"
   ],
   "operations": [
@@ -3133,8 +3172,8 @@
     "tracked_files_only": true
   },
   "generated": {
-    "source_commit": "9831c3b10e54899e3684454bdedda93d6082042d",
-    "content_hash": "93a5639472164918",
+    "source_commit": "6fcf555162d41f72d51e7fe34fdd212c31f2c32c",
+    "content_hash": "0e1ac03005adf74d",
     "generator": "navgen"
   }
 }
