@@ -44,16 +44,26 @@
   "entity": {
     "sensor": {
       "all_hacs_components": {
-        "name": "Via HACS geïnstalleerde componenten"
+        "name": "Via HACS geïnstalleerde componenten",
+        "unit_of_measurement": "componenten"
       },
       "unused_integrations": {
-        "name": "Ongebruikte aangepaste integraties"
+        "name": "Ongebruikte aangepaste integraties",
+        "unit_of_measurement": "integraties"
       },
       "unused_themes": {
-        "name": "Ongebruikte aangepaste thema’s"
+        "name": "Ongebruikte aangepaste thema’s",
+        "unit_of_measurement": "thema’s"
       },
       "unused_frontend": {
-        "name": "Ongebruikte frontendbronnen"
+        "name": "Ongebruikte frontendbronnen",
+        "unit_of_measurement": "bronnen"
+      },
+      "hacs_updates": {
+        "unit_of_measurement": "updates"
+      },
+      "new_items": {
+        "unit_of_measurement": "items"
       }
     },
     "todo": {

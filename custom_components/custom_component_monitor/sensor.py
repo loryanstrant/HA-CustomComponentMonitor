@@ -4070,40 +4070,43 @@ class CustomComponentMonitorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 # ---------------------------------------------------------------------------
 
 
+# The translation key is for the unit only (``unit_of_measurement`` in the language
+# files). The names stay in English: without ``has_entity_name`` Home Assistant does not
+# translate them, so the sensor IDs that the cards look up do not follow the language.
 SENSOR_DESCRIPTIONS: list[SensorEntityDescription] = [
     SensorEntityDescription(
         key=SENSOR_ALL_COMPONENTS,
+        translation_key=SENSOR_ALL_COMPONENTS,
         name="HACS Installed Components",
         icon="mdi:package-variant",
-        native_unit_of_measurement="components",
         state_class=SensorStateClass.MEASUREMENT,
     ),
     SensorEntityDescription(
         key=SENSOR_UNUSED_INTEGRATIONS,
+        translation_key=SENSOR_UNUSED_INTEGRATIONS,
         name="Unused Custom Integrations",
         icon="mdi:puzzle-outline",
-        native_unit_of_measurement="integrations",
         state_class=SensorStateClass.MEASUREMENT,
     ),
     SensorEntityDescription(
         key=SENSOR_UNUSED_THEMES,
+        translation_key=SENSOR_UNUSED_THEMES,
         name="Unused Custom Themes",
         icon="mdi:palette-outline",
-        native_unit_of_measurement="themes",
         state_class=SensorStateClass.MEASUREMENT,
     ),
     SensorEntityDescription(
         key=SENSOR_UNUSED_FRONTEND,
+        translation_key=SENSOR_UNUSED_FRONTEND,
         name="Unused Frontend Resources",
         icon="mdi:web",
-        native_unit_of_measurement="resources",
         state_class=SensorStateClass.MEASUREMENT,
     ),
     SensorEntityDescription(
         key=SENSOR_HACS_UPDATES,
+        translation_key=SENSOR_HACS_UPDATES,
         name="HACS Updates",
         icon="mdi:package-up",
-        native_unit_of_measurement="updates",
         state_class=SensorStateClass.MEASUREMENT,
     ),
 ]
@@ -4268,7 +4271,7 @@ class HacsNewItemsSensor(CoordinatorEntity, SensorEntity):
 
     _attr_name = "HACS New Items"
     _attr_icon = "mdi:new-box"
-    _attr_native_unit_of_measurement = "items"
+    _attr_translation_key = SENSOR_NEW_ITEMS
     _attr_state_class = SensorStateClass.MEASUREMENT
     _unrecorded_attributes = frozenset({ATTR_ITEMS, ATTR_HIDDEN})
 

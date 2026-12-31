@@ -178,7 +178,7 @@ When you filter the list (by component type or AI category), the bulk button bec
 
 ### Languages
 
-The settings and actions are available in English, German and Dutch (v1.25.0+), and follow
+The settings, actions and sensor units are available in English, German and Dutch, and follow
 the language Home Assistant is set to. Sensor names and the four dashboard cards are in
 English only.
 
