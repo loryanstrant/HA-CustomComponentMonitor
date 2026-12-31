@@ -9,6 +9,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 
 from custom_components.custom_component_monitor.const import DOMAIN
 
@@ -83,3 +84,28 @@ async def test_sensor_ids_do_not_follow_the_language(
         "sensor.hacs_updates",
         "sensor.hacs_new_items",
     }
+
+
+@pytest.mark.parametrize("language", ["en", *LANGUAGES])
+async def test_units_are_translated_but_stored_in_english(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry, language: str
+):
+    """The stored unit must not follow the language, or statistics would break."""
+    hass.config.language = language
+    entry = MockConfigEntry(domain=DOMAIN, data={}, options={})
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    texts = load(f"translations/{language}.json")["entity"]["sensor"]
+    for entity_id, unit in {
+        "sensor.hacs_installed_components": "components",
+        "sensor.unused_custom_integrations": "integrations",
+        "sensor.unused_custom_themes": "themes",
+        "sensor.unused_frontend_resources": "resources",
+        "sensor.hacs_updates": "updates",
+        "sensor.hacs_new_items": "items",
+    }.items():
+        assert hass.states.get(entity_id).attributes["unit_of_measurement"] == unit
+        key = entity_registry.async_get(entity_id).translation_key
+        assert texts[key]["unit_of_measurement"], entity_id
